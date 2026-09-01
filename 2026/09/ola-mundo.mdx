@@ -1,0 +1,111 @@
+---
+author: Nisael Moreira Gomes
+title: Olá, mundo!!! Nascimento do Portal com Astro
+description: Que haja luz!!! O primeiro post do Blog BaixoNível nasceu e explica um pouco todo o processo de criação desse portal utilizando Astro.Build.
+pubDate: 2026-09-01
+heroImage: ./ola-mundo/cover.png
+heroAlt: Thumbnail do post 'Olá, mundo!' com a imagem de um código que exibe a mensagem 'hello, world!!!' em assembly.
+categories:
+    - Desenvolvimento Web
+tags:
+    - Astro
+    - Giscus
+    - Google Custom Search
+    - LGPD
+    - Hello World
+---
+
+Um pequeno passo para um programador; um grande passo para um entusiasta! Eu amo sites estáticos e a última
+vez que tinha me inteirado no assunto era com o
+<a href="https://vuepress.vuejs.org/" target="_blank" title="VuePress: um gerador de sites estáticos com Vue.js.">VuePress</a>.
+Então, descobri o Astro e resolvi criar esse blog inteiramente nele, de código aberto, com tudo salvo em um
+<a href="https://github.com/NisaelMoreiraGomes/BaixoNivel" target="_blank" title="Repositório do Blog BaixoNível no GitHub.">repositório no GitHub</a>,
+incluindo esse artigo que você está lendo agora.
+
+A experiência está sendo interessante, estou aprendendo tudo do zero e tem sido extremamente divertido utilizar
+tecnologias web puras, sem algum framework de reatividade, embora o Astro permita usar vários em único projeto,
+por meio de um recurso chamado
+<a href="https://docs.astro.build/pt-br/concepts/islands/" target="_blank" title="Documentação do Recurso de Ilhas (Island) no Astro.">ilhas</a>.
+
+Um site puramente estático com
+<a href="https://astro.build/" target="_blank" title="Astro: um framework focado no conteúdo.">Astro</a>
+possui algumas vantagens e desafios, e, por mais que tenhamos uma noção básica desses desafios, eles se tornam mais visíveis quando
+realmente colocamos a mão na massa e começamos a programar.
+
+## Vantagens
+
+### Otimização de Recursos
+
+O foco do Astro é gerar páginas leves, muito leves. Ele minifica seus arquivos, imagens e recursos, divide o código JavaScript e CSS, se for preciso, e
+carrega à medida que forem sendo usados. Automaticamente, ele tenta carregar a menor quantidade de recursos por vez, pois o foco é no conteúdo; com isso,
+temos páginas que carregam muito rapidamente.
+
+### Desenvolvimento em Componentes
+
+Com o tempo, eu acabei ficando-mal acostumado com
+<a href="https://vuejs.org/" target="_blank" title="Vue.js: Framework JavaScript Progressivo.">VueJS</a>,
+<a href="https://svelte.dev/" target="_blank" title="Svelte: Framework JavaScript para reatividade sem Virtual DOM.">Svelte</a>
+e outras tecnologias que permitem o desenvolvimento de web apps com componentes reutilizáveis,
+e foi uma surpresa feliz saber que o Astro também permite desenvolver assim, e o melhor: cozinhe uma vez e depois só exiba. Só isso já garante uma boa velocidade.
+
+No fim, todos os componentes são renderizados e viram HTML estático, mas o Astro consegue dar um salto além, com o sistema de ilhas, você pode usar componentes
+dinâmicos no estilo de Single Page Application (SPA) com uma ou várias ferramentas de sua escolha, incluindo
+<a href="https://react.dev/" target="_blank" title="React: Biblioteca para interfaces web e nativa.">React</a>,
+<a href="https://preactjs.com/" target="_blank" title="Preact: Alternativa leve ao React.">Preact</a>,
+entre outras.
+Isso tanto no navegador como no servidor, permitindo o consumo de dados de API e depois a renderização, como ocorre com
+<a href="https://nextjs.org/" target="_blank" title="Next.js: Framework React para Web.">NextJS</a>
+e outras ferramentas.
+
+### Roteamento
+
+Por meio do uso de
+<a href="https://docs.astro.build/pt-br/guides/content-collections/" target="_blank" title="Documentação do Content Collections em Astro.">Content Collections</a>,
+podemos transformar nossos arquivos Markdown em páginas durante o build, conforme nossas necessidades. Esse blog utiliza esse recurso para exibir os artigos mais recentes
+na homepage e paginar conteúdos por categorias, além de gerar a respectiva página de cada postagem.
+
+Além disso, é possível trabalhar com parâmetros, pré-renderização, propriedades, paginação, rotas renderizadas sob demanda, entre muitos outros recursos disponíveis na
+documentação. O Astro traz um conjunto competente de funcionalidades para criação de blogs estáticos super rápidos. Mas nem tudo são flores; há também alguns desafios.
+
+## Desafios
+
+### Recursos Dinâmicos
+
+Se não há um banco de dados, ou mesmo uma linguagem rodando em server-side, fornecer para o usuário um sistema de busca e comentários não é uma tarefa simples.
+
+Se fosse um blog extremamente pequeno, com poucas postagens (embora esse seja, no momento), poderíamos usar algumas técnicas (gambiarras), como um pequeno
+arquivo JavaScript com todos os índices de postagens e assim teríamos um mecanismo de pesquisa.
+
+Esse artifício funciona e é extremamente rápido, mas só até a página 2. À medida que as postagens crescem, esse arquivo cresce junto, e, crescendo junto,
+as técnicas teriam que crescer na mesma proporção, dividindo-o em arquivos menores, talvez até em arquivos por categorias, e ele funcionaria até a página 3.
+Chegaria um momento em que teríamos arquivos de mais, sempre que a quantidade de postagens escalasse, e fazer uma simples busca resultaria ou em arquivos
+muito grandes ou em muitas requisições feitas para arquivos pequenos com vários índices até achar o resultado.
+
+Poderíamos também implementar um sistema de cache com service-worker; não nego que fiquei muito tentado, só que, novamente, não quero nem imaginar a trabalheira
+que seria atualizar cada arquivo de índice à medida que novos conteúdos fossem publicados.
+
+Contornar o sistema de pesquisa pode até ser possível com um pouco de esforço, mas como ficaria o sistema de comentários? Sem um banco de dados, ou um backend,
+não é possível simplesmente registrar o que o usuário publicou. Foi aí que optei por utilizar serviço de terceiros para resolver tanto as pesquisas no site
+quanto os comentários.
+
+Para os comentários, eu optei por utilizar o
+<a href="https://giscus.app/pt" target="_blank" title="Giscus: Sistema de Comentários e Reações por Discussões no GitHub.">Giscus</a>,
+um sistema de código aberto que gerencia as postagens dos usuários, criando discussões em um repositório do
+GitHub. As discussões ficam visíveis tanto lá como cá, e ele se adapta bem às cores da página.
+
+Já, para as buscas, por que não optar por uma ferramenta que está há décadas se especializando justamente nisso? O Google Custom Search foi utilizado como ferramenta
+padrão de pesquisa dos artigos do BaixoNível; entretanto, surgiu a necessidade de ficar atento a alguns detalhes.
+
+### Você já parou para pensar na LGPD?
+
+Enquanto estou desenvolvendo, é comum não pensar no quesito legal, e sim, apenas em funcionalidades e otimizações. Contudo, a preocupação com nossos dados e
+os dados dos visitantestem tem se tornado algo cada vez mais legítimo face à massiva coleta e processamento de nossas informações para os mais diversos fins.
+
+Diante desse cenário, e uma vez que plugins de terceiros têm suas próprias políticas de coleta e processamento de informações, optei por bloquear o carregamento de
+todos os scripts de terceiros até a expressa autorização do leitor, incluindo scripts de publicidade do Google AdSense, uma decisão radical, mas que eu acho que combina com
+o propósito de um blog de código aberto.
+
+## Até mais, e Obrigado pelos Peixes!
+
+Bom, eu vou ficando por aqui. Como ainda estou no início do desenvolvimento desse blog, e esse foi o primeiro post, essas são todas as impressões iniciais que tive com o uso
+da ferramenta Astro. Espero ver você em uma nova postagem e, caso tenha permitido o sistema de comentários Giscus, considere deixar uma reação e/ou comentário.
